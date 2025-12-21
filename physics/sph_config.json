@@ -6,7 +6,7 @@
   "damping": 0.8,
   "h": 0.020,
   "rho0": 1000.0,
-  "num_particles": 9000,
+  "num_particles": 12000,
   "visual": {
     "velocity_color": true,
     "color_slow": [
