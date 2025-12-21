@@ -1,0 +1,52 @@
+name: Code Quality
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  quality:
+    name: Code Quality Report
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      
+      - name: Install tools
+        run: |
+          pip install ruff
+      
+      - name: Ruff Lint Report
+        run: |
+          echo "## 🔍 Lint Report" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          
+          if ruff check . --output-format=text 2>&1 | head -50; then
+            echo "✅ No linting issues found!" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "⚠️ Some linting issues found (see details above)" >> $GITHUB_STEP_SUMMARY
+          fi
+      
+      - name: Format Check Report
+        run: |
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "## 🎨 Format Check" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          
+          if ruff format --check . 2>&1; then
+            echo "✅ Code is properly formatted!" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "⚠️ Some files need formatting. Run \`ruff format .\` locally." >> $GITHUB_STEP_SUMMARY
+          fi

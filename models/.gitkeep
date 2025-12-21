@@ -1,0 +1,3 @@
+# This directory contains model files
+# The hand_landmarker.task file is downloaded at runtime
+# See scripts/download_models.py
