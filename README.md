@@ -100,9 +100,9 @@ The main challenge is mapping screen space (2D/Pixels) to simulation space (Norm
     - [x] Connect "Bounding Box" coordinates to SPH simulation boundaries.
     - [x] Implement gravity rotation based on wrist orientation.
 
-## Contributing
+## Contributing ( in future)
 
-Feel free to open **Issues** or submit **Pull Requests**. The current focus is optimizing particle count (currently stable at 5k particles at 60fps on RTX 3060).
+Feel free to open **Issues** or submit **Pull Requests**. The current focus is optimizing particle count (currently stable at 8k particles at 60fps on RTX 3050).
 
 ## License
 
