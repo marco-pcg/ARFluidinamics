@@ -9,7 +9,8 @@ import json
 import os
 import numpy as np
 from vision.hand_tracker import HandTracker
-from physics.sph_solver import SPHSolver3D
+# Use optimized solver with spatial hashing (O(n) instead of O(n²))
+from physics.sph_solver_optimized import SPHSolverOptimized as SPHSolver3D
 
 # Load particle count from config
 def load_particle_count():

@@ -5,9 +5,10 @@ __pycache__/
 *.py[cod]
 
 # ==============================
-# Video Script (private)
+# Private files (personal notes)
 # ==============================
 video.md
+STUDY_GUIDE.md
 *$py.class
 *.so
 .Python
