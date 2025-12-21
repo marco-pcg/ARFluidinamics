@@ -76,6 +76,18 @@ The main challenge is mapping screen space (2D/Pixels) to simulation space (Norm
     python src/main.py
     ```
 
+4.  **Run FluidLab (Parameter Tuner):**
+    
+    FluidLab is an interactive 3D tool to adjust SPH parameters in real-time:
+    ```bash
+    python physics/tuner.py
+    ```
+    
+    Or the 2D version:
+    ```bash
+    python physics/tuner_2d.py
+    ```
+
 ## Development Roadmap
 
 - [x] **Phase 1: Vision Setup**
