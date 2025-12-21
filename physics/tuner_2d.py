@@ -9,7 +9,7 @@ import json
 import os
 import numpy as np
 import taichi as ti
-from physics.sph_solver import SPHSolver
+from sph_solver import SPHSolver
 
 # Config file path
 CONFIG_PATH = os.path.join(os.path.dirname(__file__), "sph_config.json")

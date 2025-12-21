@@ -5,7 +5,7 @@ Run with: python -m physics.demo
 """
 
 import taichi as ti
-from physics.sph_solver import SPHSolver
+from sph_solver import SPHSolver
 
 
 def main():

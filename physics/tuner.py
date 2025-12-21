@@ -13,7 +13,7 @@ import numpy as np
 # Initialize Taichi
 ti.init(arch=ti.gpu)
 
-from physics.sph_solver import SPHSolver3D
+from sph_solver import SPHSolver3D
 
 # Config file path
 CONFIG_PATH = os.path.join(os.path.dirname(__file__), "sph_config.json")
