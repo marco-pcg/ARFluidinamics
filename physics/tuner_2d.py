@@ -1,7 +1,7 @@
 """
-SPH Parameter Tuner
+FluidLab 2D - SPH Parameter Tuner
 Interactive tool to adjust SPH parameters in real-time and save to config file.
-Run with: python -m physics.tuner
+Run with: python physics/tuner_2d.py
 """
 
 import cv2
@@ -57,7 +57,7 @@ def set_trackbar_from_value(value: float, param_name: str) -> int:
 def main():
     """Run the parameter tuner."""
     print("=" * 50)
-    print("🎛️  SPH Parameter Tuner")
+    print("FluidLab 2D - SPH Parameter Tuner")
     print("=" * 50)
     print("\nControls:")
     print("  - Adjust sliders to modify fluid behavior")
@@ -68,7 +68,7 @@ def main():
     print("=" * 50)
     
     # Create window
-    window_name = "SPH Parameter Tuner"
+    window_name = "FluidLab 2D"
     cv2.namedWindow(window_name, cv2.WINDOW_NORMAL)
     cv2.resizeWindow(window_name, 1000, 700)
     

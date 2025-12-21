@@ -1,8 +1,8 @@
 """
-SPH 3D Parameter Tuner
+FluidLab - SPH 3D Parameter Tuner
 Interactive tool with 3D visualization using Taichi GGUI.
 Uses sliders for parameter adjustment.
-Run with: python -m physics.tuner
+Run with: python physics/tuner.py
 """
 
 import taichi as ti
@@ -37,7 +37,7 @@ def save_config(params: dict):
 def main():
     """Run the 3D parameter tuner with GGUI visualization."""
     print("=" * 50)
-    print("🎛️  SPH 3D Parameter Tuner")
+    print("FluidLab - SPH 3D Parameter Tuner")
     print("=" * 50)
     print("\nControls:")
     print("  - Use sliders in the GUI panel")
@@ -53,7 +53,7 @@ def main():
     solver = SPHSolver3D(num_particles=num_particles)
     
     # Create GGUI window
-    window = ti.ui.Window("SPH 3D Tuner", (1280, 720), vsync=True)
+    window = ti.ui.Window("FluidLab", (1280, 720), vsync=True)
     canvas = window.get_canvas()
     scene = window.get_scene()
     camera = ti.ui.Camera()
@@ -117,7 +117,7 @@ def main():
         canvas.scene(scene)
         
         # ========== GUI PANEL WITH SLIDERS ==========
-        window.GUI.begin("SPH 3D Tuner", 0.01, 0.01, 0.32, 0.98)
+        window.GUI.begin("FluidLab", 0.01, 0.01, 0.32, 0.98)
         
         window.GUI.text("== PARAMETERS ==")
         window.GUI.text("")
