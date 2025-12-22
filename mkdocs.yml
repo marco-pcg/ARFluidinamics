@@ -1,0 +1,62 @@
+site_name: AR Fluidinamics
+site_url: https://medeirosdev.github.io/ARFluidinamics/
+site_description: Simulação de fluidos em realidade aumentada com controle gestual
+repo_url: https://github.com/medeirosdev/ARFluidinamics
+repo_name: medeirosdev/ARFluidinamics
+
+theme:
+  name: material
+  language: pt-BR
+  palette:
+    - scheme: slate
+      primary: deep purple
+      accent: cyan
+      toggle:
+        icon: material/brightness-4
+        name: Modo claro
+    - scheme: default
+      primary: deep purple
+      accent: cyan
+      toggle:
+        icon: material/brightness-7
+        name: Modo escuro
+  features:
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - content.code.copy
+    - content.code.annotate
+
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.arithmatex:
+      generic: true
+  - admonition
+  - pymdownx.details
+  - attr_list
+  - md_in_html
+  - tables
+
+extra_javascript:
+  - https://polyfill.io/v3/polyfill.min.js?features=es6
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+nav:
+  - Início: index.md
+  - Arquitetura: architecture.md
+  - Visão Computacional:
+    - Introdução: computer-vision/index.md
+    - MediaPipe: computer-vision/mediapipe.md
+    - Rastreamento de Mãos: computer-vision/hand-tracking.md
+  - Física e Simulação:
+    - Introdução: physics/index.md
+    - Algoritmo SPH: physics/sph.md
+    - Funções Kernel: physics/kernels.md
+    - Spatial Hashing: physics/spatial-hashing.md
+  - Renderização: rendering/index.md

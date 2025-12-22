@@ -1,0 +1,1846 @@
+
+<!doctype html>
+<html lang="pt" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Simulação de fluidos em realidade aumentada com controle gestual">
+      
+      
+      
+        <link rel="canonical" href="https://medeirosdev.github.io/ARFluidinamics/study_guide/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+    
+    
+      
+        <title>ARFluidinamics - Complete Study Guide - AR Fluidinamics</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#arfluidinamics-complete-study-guide" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href=".." title="AR Fluidinamics" class="md-header__button md-logo" aria-label="AR Fluidinamics" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AR Fluidinamics
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ARFluidinamics - Complete Study Guide
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="cyan"  aria-label="Modo claro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Modo claro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="cyan"  aria-label="Modo escuro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Modo escuro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/medeirosdev/ARFluidinamics" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    medeirosdev/ARFluidinamics
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="AR Fluidinamics" class="md-nav__button md-logo" aria-label="AR Fluidinamics" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    AR Fluidinamics
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/medeirosdev/ARFluidinamics" title="Ir para repositório" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    medeirosdev/ARFluidinamics
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arquitetura
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visão Computacional
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Visão Computacional
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../computer-vision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introdução
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../computer-vision/mediapipe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MediaPipe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../computer-vision/hand-tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rastreamento de Mãos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Física e Simulação
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Física e Simulação
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../physics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introdução
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../physics/sph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algoritmo SPH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../physics/kernels/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Funções Kernel
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../physics/spatial-hashing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spatial Hashing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rendering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Renderização
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#part-1-computer-vision-hand-tracking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part 1: Computer Vision &amp; Hand Tracking
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part 1: Computer Vision &amp; Hand Tracking">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-digital-image-processing-fundamentals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Digital Image Processing Fundamentals
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-machine-learning-for-vision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Machine Learning for Vision
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-mediapipe-framework" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 MediaPipe Framework
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-hand-landmark-detection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Hand Landmark Detection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-gesture-recognition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 Gesture Recognition
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-2-fluid-dynamics-theory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part 2: Fluid Dynamics Theory
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part 2: Fluid Dynamics Theory">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-classical-mechanics-foundations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Classical Mechanics Foundations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-fluid-mechanics-fundamentals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Fluid Mechanics Fundamentals
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-navier-stokes-equations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Navier-Stokes Equations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-lagrangian-vs-eulerian-approach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Lagrangian vs Eulerian Approach
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-3-sph-smoothed-particle-hydrodynamics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part 3: SPH (Smoothed Particle Hydrodynamics)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part 3: SPH (Smoothed Particle Hydrodynamics)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-sph-fundamentals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 SPH Fundamentals
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-kernel-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Kernel Functions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-kernel-mathematics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Kernel Mathematics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-density-computation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Density Computation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-pressure-computation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Pressure Computation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-force-computation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 Force Computation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-time-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7 Time Integration
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#38-boundary-conditions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.8 Boundary Conditions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-4-computational-optimization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part 4: Computational Optimization
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part 4: Computational Optimization">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-algorithmic-complexity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Algorithmic Complexity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-spatial-data-structures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Spatial Data Structures
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-spatial-hashing-implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Spatial Hashing Implementation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-gpu-computing-concepts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 GPU Computing Concepts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-cuda-programming-via-taichi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 CUDA Programming (via Taichi)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-5-taichi-programming" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part 5: Taichi Programming
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part 5: Taichi Programming">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-taichi-basics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Taichi Basics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-taichi-data-structures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Taichi Data Structures
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-taichi-kernels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Taichi Kernels
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-taichi-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Taichi Functions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-taichi-backends" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Taichi Backends
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-6-3d-graphics-rendering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part 6: 3D Graphics &amp; Rendering
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part 6: 3D Graphics &amp; Rendering">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-3d-coordinate-systems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 3D Coordinate Systems
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-transformation-matrices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Transformation Matrices
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-3d-to-2d-projection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 3D to 2D Projection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-rendering-particles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 Rendering Particles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-opencv-drawing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5 OpenCV Drawing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-7-augmented-reality-concepts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part 7: Augmented Reality Concepts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part 7: Augmented Reality Concepts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-ar-fundamentals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 AR Fundamentals
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-coordinate-mapping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Coordinate Mapping
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-real-time-constraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 Real-time Constraints
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-8-software-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part 8: Software Architecture
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part 8: Software Architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-design-patterns-used" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 Design Patterns Used
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-code-organization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 Code Organization
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-data-flow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 Data Flow
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-9-mathematics-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part 9: Mathematics Review
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part 9: Mathematics Review">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-linear-algebra" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 Linear Algebra
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-calculus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 Calculus
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-numerical-methods" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 Numerical Methods
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-10-tools-technologies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part 10: Tools &amp; Technologies
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Part 10: Tools &amp; Technologies">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101-python-ecosystem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1 Python Ecosystem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102-development-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2 Development Tools
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recommended-study-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recommended Study Order
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-papers-resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Papers &amp; Resources
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Key Papers &amp; Resources">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#academic-papers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Academic Papers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#online-resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Online Resources
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="arfluidinamics-complete-study-guide">ARFluidinamics - Complete Study Guide</h1>
+<p>A comprehensive list of all concepts, algorithms, and technologies used in this project.</p>
+<hr />
+<h2 id="part-1-computer-vision-hand-tracking">Part 1: Computer Vision &amp; Hand Tracking</h2>
+<h3 id="11-digital-image-processing-fundamentals">1.1 Digital Image Processing Fundamentals</h3>
+<ul>
+<li>[ ] What is a digital image (matrix of pixels)</li>
+<li>[ ] Color spaces: RGB, BGR, HSV, Grayscale</li>
+<li>[ ] Image resolution and aspect ratio</li>
+<li>[ ] Frame rate (FPS) and video capture</li>
+<li>[ ] OpenCV library fundamentals</li>
+</ul>
+<h3 id="12-machine-learning-for-vision">1.2 Machine Learning for Vision</h3>
+<ul>
+<li>[ ] What is machine learning</li>
+<li>[ ] Supervised vs unsupervised learning</li>
+<li>[ ] Neural networks basics</li>
+<li>[ ] Convolutional Neural Networks (CNN)</li>
+<li>[ ] Deep learning for object detection</li>
+</ul>
+<h3 id="13-mediapipe-framework">1.3 MediaPipe Framework</h3>
+<ul>
+<li>[ ] What is MediaPipe (Google's ML framework)</li>
+<li>[ ] MediaPipe Hands solution</li>
+<li>[ ] Hand landmark model architecture</li>
+<li>[ ] TensorFlow Lite and model inference</li>
+<li>[ ] XNNPACK delegate for CPU optimization</li>
+</ul>
+<h3 id="14-hand-landmark-detection">1.4 Hand Landmark Detection</h3>
+<ul>
+<li>[ ] The 21 hand landmarks (anatomy)</li>
+<li>[ ] Landmark coordinate system (normalized 0-1)</li>
+<li>[ ] 3D coordinates (x, y, z depth)</li>
+<li>[ ] Multi-hand detection</li>
+<li>[ ] Handedness detection (left/right)</li>
+</ul>
+<h3 id="15-gesture-recognition">1.5 Gesture Recognition</h3>
+<ul>
+<li>[ ] Euclidean distance between landmarks</li>
+<li>[ ] Pinch detection (thumb + index distance)</li>
+<li>[ ] Finger state detection (extended/folded)</li>
+<li>[ ] Gesture state machines</li>
+<li>[ ] Gesture smoothing and filtering</li>
+</ul>
+<hr />
+<h2 id="part-2-fluid-dynamics-theory">Part 2: Fluid Dynamics Theory</h2>
+<h3 id="21-classical-mechanics-foundations">2.1 Classical Mechanics Foundations</h3>
+<ul>
+<li>[ ] Newton's laws of motion</li>
+<li>[ ] Force, mass, and acceleration (F = ma)</li>
+<li>[ ] Velocity and momentum</li>
+<li>[ ] Energy conservation</li>
+<li>[ ] Gravity as a constant force</li>
+</ul>
+<h3 id="22-fluid-mechanics-fundamentals">2.2 Fluid Mechanics Fundamentals</h3>
+<ul>
+<li>[ ] What is a fluid (liquid vs gas)</li>
+<li>[ ] Continuum hypothesis</li>
+<li>[ ] Density (ρ) and pressure (P)</li>
+<li>[ ] Viscosity (μ) - resistance to flow</li>
+<li>[ ] Incompressible vs compressible fluids</li>
+</ul>
+<h3 id="23-navier-stokes-equations">2.3 Navier-Stokes Equations</h3>
+<ul>
+<li>[ ] The Navier-Stokes equations (overview)</li>
+<li>[ ] Conservation of mass (continuity equation)</li>
+<li>[ ] Conservation of momentum</li>
+<li>[ ] Why Navier-Stokes is hard to solve</li>
+<li>[ ] Numerical methods overview</li>
+</ul>
+<h3 id="24-lagrangian-vs-eulerian-approach">2.4 Lagrangian vs Eulerian Approach</h3>
+<ul>
+<li>[ ] Eulerian: fixed grid, fluid passes through</li>
+<li>[ ] Lagrangian: particles move with fluid</li>
+<li>[ ] Why SPH uses Lagrangian approach</li>
+<li>[ ] Advantages for free-surface flows</li>
+</ul>
+<hr />
+<h2 id="part-3-sph-smoothed-particle-hydrodynamics">Part 3: SPH (Smoothed Particle Hydrodynamics)</h2>
+<h3 id="31-sph-fundamentals">3.1 SPH Fundamentals</h3>
+<ul>
+<li>[ ] History of SPH (astrophysics origin)</li>
+<li>[ ] Particle-based discretization</li>
+<li>[ ] Particle properties: position, velocity, mass</li>
+<li>[ ] Kernel approximation concept</li>
+<li>[ ] Smoothing length (h)</li>
+</ul>
+<h3 id="32-kernel-functions">3.2 Kernel Functions</h3>
+<ul>
+<li>[ ] What is a kernel function (smoothing function)</li>
+<li>[ ] Kernel properties (normalization, compact support)</li>
+<li>[ ] Poly6 kernel (for density)</li>
+<li>[ ] Spiky kernel (for pressure gradient)</li>
+<li>[ ] Viscosity kernel (for viscosity forces)</li>
+</ul>
+<h3 id="33-kernel-mathematics">3.3 Kernel Mathematics</h3>
+<ul>
+<li>[ ] Poly6 kernel formula: W(r,h) = (315/64πh⁹)(h²-r²)³</li>
+<li>[ ] Spiky gradient: ∇W(r,h) = -(45/πh⁶)(h-r)²(r/|r|)</li>
+<li>[ ] Viscosity Laplacian: ∇²W(r,h) = (45/πh⁶)(h-r)</li>
+<li>[ ] Why different kernels for different properties</li>
+<li>[ ] Kernel radius and neighbor search</li>
+</ul>
+<h3 id="34-density-computation">3.4 Density Computation</h3>
+<ul>
+<li>[ ] SPH density interpolation</li>
+<li>[ ] Formula: ρᵢ = Σⱼ mⱼ W(rᵢⱼ, h)</li>
+<li>[ ] Why density varies despite "incompressible"</li>
+<li>[ ] Rest density (ρ₀) concept</li>
+<li>[ ] Density deficiency at boundaries</li>
+</ul>
+<h3 id="35-pressure-computation">3.5 Pressure Computation</h3>
+<ul>
+<li>[ ] Equation of state (EOS)</li>
+<li>[ ] Ideal gas law variant: P = k(ρ - ρ₀)</li>
+<li>[ ] Tait equation for water</li>
+<li>[ ] Pressure stiffness coefficient (k)</li>
+<li>[ ] Negative pressure clamping</li>
+</ul>
+<h3 id="36-force-computation">3.6 Force Computation</h3>
+<ul>
+<li>[ ] Pressure force formula</li>
+<li>[ ] Fᵖ = -Σⱼ mⱼ(Pᵢ+Pⱼ)/(2ρⱼ) ∇W</li>
+<li>[ ] Viscosity force formula</li>
+<li>[ ] Fᵛ = μ Σⱼ mⱼ(vⱼ-vᵢ)/ρⱼ ∇²W</li>
+<li>[ ] External forces (gravity)</li>
+<li>[ ] Total force summation</li>
+</ul>
+<h3 id="37-time-integration">3.7 Time Integration</h3>
+<ul>
+<li>[ ] Euler integration (explicit)</li>
+<li>[ ] vᵢ(t+Δt) = vᵢ(t) + Δt × aᵢ</li>
+<li>[ ] xᵢ(t+Δt) = xᵢ(t) + Δt × vᵢ</li>
+<li>[ ] Timestep selection (CFL condition)</li>
+<li>[ ] Substeps for stability</li>
+<li>[ ] Semi-implicit vs explicit methods</li>
+</ul>
+<h3 id="38-boundary-conditions">3.8 Boundary Conditions</h3>
+<ul>
+<li>[ ] Wall collision detection</li>
+<li>[ ] Velocity reflection</li>
+<li>[ ] Damping on collision</li>
+<li>[ ] Ghost particles method</li>
+<li>[ ] Penalty force method</li>
+</ul>
+<hr />
+<h2 id="part-4-computational-optimization">Part 4: Computational Optimization</h2>
+<h3 id="41-algorithmic-complexity">4.1 Algorithmic Complexity</h3>
+<ul>
+<li>[ ] Big O notation</li>
+<li>[ ] O(n²) neighbor search problem</li>
+<li>[ ] Why brute force doesn't scale</li>
+<li>[ ] Space-time tradeoffs</li>
+</ul>
+<h3 id="42-spatial-data-structures">4.2 Spatial Data Structures</h3>
+<ul>
+<li>[ ] Uniform grid (spatial hashing)</li>
+<li>[ ] Octrees</li>
+<li>[ ] k-d trees</li>
+<li>[ ] Choosing cell size = kernel radius</li>
+<li>[ ] 27-cell neighborhood (3D)</li>
+</ul>
+<h3 id="43-spatial-hashing-implementation">4.3 Spatial Hashing Implementation</h3>
+<ul>
+<li>[ ] Mapping position to cell index</li>
+<li>[ ] Hash table vs fixed grid</li>
+<li>[ ] Atomic operations for parallel insertion</li>
+<li>[ ] Cell particle list management</li>
+<li>[ ] Memory layout optimization</li>
+</ul>
+<h3 id="44-gpu-computing-concepts">4.4 GPU Computing Concepts</h3>
+<ul>
+<li>[ ] CPU vs GPU architecture</li>
+<li>[ ] SIMD parallelism</li>
+<li>[ ] Thread blocks and warps</li>
+<li>[ ] Memory hierarchy (global, shared, local)</li>
+<li>[ ] Memory coalescing</li>
+</ul>
+<h3 id="45-cuda-programming-via-taichi">4.5 CUDA Programming (via Taichi)</h3>
+<ul>
+<li>[ ] Kernel functions</li>
+<li>[ ] Parallel for loops</li>
+<li>[ ] Atomic operations</li>
+<li>[ ] Synchronization</li>
+<li>[ ] Memory allocation on GPU</li>
+</ul>
+<hr />
+<h2 id="part-5-taichi-programming">Part 5: Taichi Programming</h2>
+<h3 id="51-taichi-basics">5.1 Taichi Basics</h3>
+<ul>
+<li>[ ] What is Taichi Lang</li>
+<li>[ ] Python frontend, compiled backend</li>
+<li>[ ] @ti.kernel decorator</li>
+<li>[ ] @ti.func decorator</li>
+<li>[ ] @ti.data_oriented class</li>
+</ul>
+<h3 id="52-taichi-data-structures">5.2 Taichi Data Structures</h3>
+<ul>
+<li>[ ] ti.field() - scalar fields</li>
+<li>[ ] ti.Vector.field() - vector fields</li>
+<li>[ ] ti.Matrix.field() - matrix fields</li>
+<li>[ ] Field shapes and dimensions</li>
+<li>[ ] Field initialization</li>
+</ul>
+<h3 id="53-taichi-kernels">5.3 Taichi Kernels</h3>
+<ul>
+<li>[ ] Parallel iteration (for i in range)</li>
+<li>[ ] Range vs ndrange loops</li>
+<li>[ ] No Python objects in kernels</li>
+<li>[ ] Return value limitations</li>
+<li>[ ] Kernel compilation and caching</li>
+</ul>
+<h3 id="54-taichi-functions">5.4 Taichi Functions</h3>
+<ul>
+<li>[ ] ti.func vs regular Python functions</li>
+<li>[ ] Inlining behavior</li>
+<li>[ ] Template types (ti.template())</li>
+<li>[ ] Static loops (ti.static)</li>
+</ul>
+<h3 id="55-taichi-backends">5.5 Taichi Backends</h3>
+<ul>
+<li>[ ] CUDA backend (NVIDIA)</li>
+<li>[ ] Vulkan backend (cross-platform)</li>
+<li>[ ] Metal backend (macOS)</li>
+<li>[ ] CPU backend (fallback)</li>
+<li>[ ] Backend selection and performance</li>
+</ul>
+<hr />
+<h2 id="part-6-3d-graphics-rendering">Part 6: 3D Graphics &amp; Rendering</h2>
+<h3 id="61-3d-coordinate-systems">6.1 3D Coordinate Systems</h3>
+<ul>
+<li>[ ] Cartesian coordinates (x, y, z)</li>
+<li>[ ] Right-handed vs left-handed systems</li>
+<li>[ ] World space vs screen space</li>
+<li>[ ] Normalized device coordinates</li>
+</ul>
+<h3 id="62-transformation-matrices">6.2 Transformation Matrices</h3>
+<ul>
+<li>[ ] Translation matrices</li>
+<li>[ ] Rotation matrices (Rx, Ry, Rz)</li>
+<li>[ ] Scale matrices</li>
+<li>[ ] Matrix multiplication order</li>
+<li>[ ] Homogeneous coordinates</li>
+</ul>
+<h3 id="63-3d-to-2d-projection">6.3 3D to 2D Projection</h3>
+<ul>
+<li>[ ] Orthographic projection</li>
+<li>[ ] Perspective projection</li>
+<li>[ ] Camera/view transformation</li>
+<li>[ ] Viewport transformation</li>
+<li>[ ] Depth (z-buffer) concept</li>
+</ul>
+<h3 id="64-rendering-particles">6.4 Rendering Particles</h3>
+<ul>
+<li>[ ] Point rendering</li>
+<li>[ ] Circle/sphere rendering</li>
+<li>[ ] Color mapping (velocity to color)</li>
+<li>[ ] Alpha blending for transparency</li>
+<li>[ ] Depth sorting</li>
+</ul>
+<h3 id="65-opencv-drawing">6.5 OpenCV Drawing</h3>
+<ul>
+<li>[ ] cv2.circle() for particles</li>
+<li>[ ] cv2.line() for edges</li>
+<li>[ ] cv2.fillPoly() for faces</li>
+<li>[ ] cv2.addWeighted() for transparency</li>
+<li>[ ] Text rendering with cv2.putText()</li>
+</ul>
+<hr />
+<h2 id="part-7-augmented-reality-concepts">Part 7: Augmented Reality Concepts</h2>
+<h3 id="71-ar-fundamentals">7.1 AR Fundamentals</h3>
+<ul>
+<li>[ ] What is Augmented Reality</li>
+<li>[ ] AR vs VR vs MR</li>
+<li>[ ] Camera-based AR</li>
+<li>[ ] Marker-based vs markerless AR</li>
+</ul>
+<h3 id="72-coordinate-mapping">7.2 Coordinate Mapping</h3>
+<ul>
+<li>[ ] Screen coordinates (pixels)</li>
+<li>[ ] Normalized coordinates (0-1)</li>
+<li>[ ] Simulation coordinates</li>
+<li>[ ] Mapping between coordinate systems</li>
+<li>[ ] Scale and offset transformations</li>
+</ul>
+<h3 id="73-real-time-constraints">7.3 Real-time Constraints</h3>
+<ul>
+<li>[ ] Frame rate requirements (30+fps)</li>
+<li>[ ] Latency considerations</li>
+<li>[ ] Input lag and responsiveness</li>
+<li>[ ] Balancing quality vs performance</li>
+</ul>
+<hr />
+<h2 id="part-8-software-architecture">Part 8: Software Architecture</h2>
+<h3 id="81-design-patterns-used">8.1 Design Patterns Used</h3>
+<ul>
+<li>[ ] Model-View-Controller (MVC)</li>
+<li>[ ] Observer pattern (callbacks)</li>
+<li>[ ] Factory pattern (solver creation)</li>
+<li>[ ] Singleton (Taichi instance)</li>
+</ul>
+<h3 id="82-code-organization">8.2 Code Organization</h3>
+<ul>
+<li>[ ] Modular architecture</li>
+<li>[ ] Separation of concerns</li>
+<li>[ ] Package structure (physics/, vision/, rendering/)</li>
+<li>[ ] Configuration management</li>
+<li>[ ] Entry points</li>
+</ul>
+<h3 id="83-data-flow">8.3 Data Flow</h3>
+<ul>
+<li>[ ] Camera → Hand Tracker → Gestures</li>
+<li>[ ] Gestures → Cube State → Physics simulation</li>
+<li>[ ] Physics → Positions → Renderer → Display</li>
+<li>[ ] User input → State update loop</li>
+</ul>
+<hr />
+<h2 id="part-9-mathematics-review">Part 9: Mathematics Review</h2>
+<h3 id="91-linear-algebra">9.1 Linear Algebra</h3>
+<ul>
+<li>[ ] Vectors and vector operations</li>
+<li>[ ] Dot product and cross product</li>
+<li>[ ] Vector normalization</li>
+<li>[ ] Matrix operations</li>
+<li>[ ] Eigenvalues (for stability analysis)</li>
+</ul>
+<h3 id="92-calculus">9.2 Calculus</h3>
+<ul>
+<li>[ ] Derivatives and gradients</li>
+<li>[ ] Partial derivatives</li>
+<li>[ ] Laplacian operator (∇²)</li>
+<li>[ ] Numerical differentiation</li>
+<li>[ ] Integration (Euler, Verlet, RK4)</li>
+</ul>
+<h3 id="93-numerical-methods">9.3 Numerical Methods</h3>
+<ul>
+<li>[ ] Floating point representation</li>
+<li>[ ] Numerical stability</li>
+<li>[ ] Convergence</li>
+<li>[ ] Error accumulation</li>
+<li>[ ] Timestep constraints</li>
+</ul>
+<hr />
+<h2 id="part-10-tools-technologies">Part 10: Tools &amp; Technologies</h2>
+<h3 id="101-python-ecosystem">10.1 Python Ecosystem</h3>
+<ul>
+<li>[ ] NumPy (numerical arrays)</li>
+<li>[ ] OpenCV (computer vision)</li>
+<li>[ ] MediaPipe (ML pipelines)</li>
+<li>[ ] Taichi (GPU computing)</li>
+<li>[ ] JSON configuration</li>
+</ul>
+<h3 id="102-development-tools">10.2 Development Tools</h3>
+<ul>
+<li>[ ] Git version control</li>
+<li>[ ] GitHub Actions (CI/CD)</li>
+<li>[ ] pytest (testing)</li>
+<li>[ ] ruff (linting)</li>
+<li>[ ] Virtual environments</li>
+</ul>
+<hr />
+<h2 id="recommended-study-order">Recommended Study Order</h2>
+<ol>
+<li><strong>Week 1-2</strong>: Part 9 (Math foundations)</li>
+<li><strong>Week 3-4</strong>: Part 2 (Fluid dynamics theory)</li>
+<li><strong>Week 5-6</strong>: Part 3 (SPH algorithm)</li>
+<li><strong>Week 7</strong>: Part 1 (Computer vision)</li>
+<li><strong>Week 8</strong>: Part 5 (Taichi programming)</li>
+<li><strong>Week 9</strong>: Part 4 (Optimization)</li>
+<li><strong>Week 10</strong>: Part 6 (3D graphics)</li>
+<li><strong>Week 11-12</strong>: Parts 7, 8 (Integration)</li>
+</ol>
+<hr />
+<h2 id="key-papers-resources">Key Papers &amp; Resources</h2>
+<h3 id="academic-papers">Academic Papers</h3>
+<ul>
+<li>Müller et al. "Particle-Based Fluid Simulation for Interactive Applications" (2003)</li>
+<li>Monaghan "Smoothed Particle Hydrodynamics" (1992)</li>
+<li>Kelager "Lagrangian Fluid Dynamics Using Smoothed Particle Hydrodynamics" (2006)</li>
+</ul>
+<h3 id="online-resources">Online Resources</h3>
+<ul>
+<li>Taichi documentation: docs.taichi-lang.org</li>
+<li>MediaPipe Hands: google.github.io/mediapipe/solutions/hands</li>
+<li>Real-Time Rendering book</li>
+<li>Fluid Simulation for Computer Graphics (Bridson)</li>
+</ul>
+<hr />
+<p>Total topics: <strong>150+</strong>
+Estimated deep study time: <strong>3-6 months</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.expand", "navigation.top", "content.code.copy", "content.code.annotate"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
