@@ -750,6 +750,67 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#aprofundamento-teorico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aprofundamento Teórico
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Aprofundamento Teórico">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#formulacao-sph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Formulação SPH
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kernels-otimizados-para-graficos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kernels Otimizados para Gráficos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aceleracao-gpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aceleração GPU
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#estabilidade-numerica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estabilidade Numérica
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#referencias" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1035,6 +1096,67 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#aprofundamento-teorico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aprofundamento Teórico
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Aprofundamento Teórico">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#formulacao-sph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Formulação SPH
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kernels-otimizados-para-graficos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kernels Otimizados para Gráficos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aceleracao-gpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aceleração GPU
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#estabilidade-numerica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estabilidade Numérica
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#referencias" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1293,11 +1415,52 @@ P = k (\rho - \rho_0)
 </tbody>
 </table>
 <hr />
+<h2 id="aprofundamento-teorico">Aprofundamento Teórico</h2>
+<h3 id="formulacao-sph">Formulação SPH</h3>
+<p>O SPH é um método de discretização espacial baseado em partículas, onde qualquer propriedade contínua <span class="arithmatex">\(A\)</span> pode ser aproximada por uma soma ponderada sobre partículas vizinhas. De acordo com Koschier et al. (2019):</p>
+<div class="arithmatex">\[
+A(\mathbf{r}) = \sum_j \frac{m_j}{\rho_j} A_j W(\mathbf{r} - \mathbf{r}_j, h)
+\]</div>
+<p>Esta formulação permite calcular:
+- <strong>Densidade</strong> (somando massas)
+- <strong>Gradientes</strong> (usando gradiente do kernel)
+- <strong>Laplacianos</strong> (usando laplaciano do kernel)</p>
+<h3 id="kernels-otimizados-para-graficos">Kernels Otimizados para Gráficos</h3>
+<p>O trabalho de Müller et al. (2003) foi fundamental para adaptar o SPH para aplicações interativas em computação gráfica. As principais contribuições incluíram:</p>
+<ol>
+<li><strong>Kernel Poly6</strong> para estimativa de densidade - suave e simétrico</li>
+<li><strong>Kernel Spiky</strong> para força de pressão - evita clustering de partículas</li>
+<li><strong>Kernels separados</strong> para diferentes quantidades físicas</li>
+</ol>
+<h3 id="aceleracao-gpu">Aceleração GPU</h3>
+<p>Implementações modernas de SPH, como discutido em Harada (2007), utilizam GPUs para acelerar os cálculos:</p>
+<ul>
+<li><strong>Paralelização</strong>: Cada partícula é processada independentemente</li>
+<li><strong>Spatial Hashing</strong>: Reduz busca de vizinhos de O(n²) para O(n)</li>
+<li><strong>Memória compartilhada</strong>: Otimiza acesso a dados de vizinhos</li>
+</ul>
+<p>O framework Taichi usado neste projeto abstrai essas otimizações, permitindo código Python que compila para CUDA/OpenGL.</p>
+<h3 id="estabilidade-numerica">Estabilidade Numérica</h3>
+<p>Para garantir estabilidade, o timestep deve satisfazer a condição CFL (Courant-Friedrichs-Lewy):</p>
+<div class="arithmatex">\[
+\Delta t \leq \frac{h}{c}
+\]</div>
+<p>Onde <span class="arithmatex">\(c\)</span> é a velocidade do som no fluido. No projeto usamos <code>dt = 0.0003</code> com <code>substeps = 30</code> para garantir estabilidade.</p>
+<hr />
 <h2 id="referencias">Referências</h2>
 <ol>
-<li>Müller, M., Charypar, D., &amp; Gross, M. (2003). <em>Particle-based fluid simulation for interactive applications</em>. Eurographics/SIGGRAPH Symposium on Computer Animation.</li>
-<li>Monaghan, J. J. (1992). <em>Smoothed Particle Hydrodynamics</em>. Annual Review of Astronomy and Astrophysics.</li>
-<li>Koschier, D., et al. (2019). <em>Smoothed Particle Hydrodynamics Techniques for the Physics Based Simulation of Fluids and Solids</em>. Eurographics Tutorial.</li>
+<li>
+<p>Müller, M., Charypar, D., &amp; Gross, M. (2003). <em>Particle-based fluid simulation for interactive applications</em>. Eurographics/SIGGRAPH Symposium on Computer Animation. <a href="https://matthias-research.github.io/pages/publications/sca03.pdf">PDF</a></p>
+</li>
+<li>
+<p>Koschier, D., Bender, J., Solenthaler, B., &amp; Teschner, M. (2019). <em>Smoothed Particle Hydrodynamics Techniques for the Physics Based Simulation of Fluids and Solids</em>. Eurographics Tutorial. <a href="https://arxiv.org/abs/2009.06944">arXiv:2009.06944</a></p>
+</li>
+<li>
+<p>Harada, T., Koshizuka, S., &amp; Kawaguchi, Y. (2007). <em>Smoothed Particle Hydrodynamics on GPUs</em>. Computer Graphics International.</p>
+</li>
+<li>
+<p>Monaghan, J. J. (1992). <em>Smoothed Particle Hydrodynamics</em>. Annual Review of Astronomy and Astrophysics, 30(1), 543-574.</p>
+</li>
 </ol>
 
 

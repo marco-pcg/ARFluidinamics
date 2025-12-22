@@ -981,23 +981,23 @@
 <p>O AR Fluidinamics é composto por quatro módulos principais que trabalham em pipeline:</p>
 <h2 id="visao-geral">Visão Geral</h2>
 <pre class="mermaid"><code>flowchart TB
-    subgraph Input["🎥 Entrada"]
+    subgraph Input["Entrada"]
         CAM[Webcam]
     end
 
-    subgraph Vision["👁️ Visão Computacional"]
+    subgraph Vision["Visão Computacional"]
         HT[HandTracker]
         MP[MediaPipe&lt;br/&gt;Hand Landmarker]
         HT --&gt; MP
     end
 
-    subgraph Control["🎮 Controle"]
+    subgraph Control["Controle"]
         HANDLE[Handle Detection]
         GESTURE[Gesture Recognition]
         TRANSFORM[Transform Calculation]
     end
 
-    subgraph Physics["⚛️ Física"]
+    subgraph Physics["Física"]
         SPH[SPH Solver]
         GRID[Spatial Hash Grid]
         KERN[Kernels&lt;br/&gt;Poly6 + Spiky]
@@ -1005,7 +1005,7 @@
         SPH --&gt; KERN
     end
 
-    subgraph Render["🖼️ Renderização"]
+    subgraph Render["Renderização"]
         CUBE[CubeRenderer]
         PART[ParticleRenderer]
         PROJ[3D Projection]
@@ -1020,7 +1020,7 @@
     SPH --&gt; PART
     CUBE --&gt; PROJ
     PART --&gt; PROJ
-    PROJ --&gt; Display[📺 Display]</code></pre>
+    PROJ --&gt; Display[Display]</code></pre>
 <hr />
 <h2 id="estrutura-de-arquivos">Estrutura de Arquivos</h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ARFluidinamics/
