@@ -31,7 +31,9 @@ The project operates in a three-layer loop:
 | :--- | :--- | :--- |
 | **Pinch** | Expand/Contract the Cube | Euclidean distance between `Landmark[4]` (Thumb) and `Landmark[8]` (Index finger). |
 | **Hand Rotation** | Changes gravity | Orientation of the palm's normal vector changes the simulation's `g (x, y)` vector. |
-| **Closed Fist** | Pause/Reset | Detection of finger landmark collapse. |
+| **Closed Fist** | No action assigned | The app does not currently detect this gesture. |
+
+Press **P** to pause or resume the fluid simulation. Hand tracking and rendering remain active while paused, so you can still reposition or rotate the container. Press **R** to reset the particles and resume the simulation.
 
 ## Theoretical Concepts
 

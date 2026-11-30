@@ -57,6 +57,7 @@ class Application:
         self.is_rotating = False
         self.initial_hand_distance = 0
         self.initial_scale = 0
+        self.is_paused = False
         
         self._running = False
     
@@ -110,7 +111,7 @@ class Application:
         print("  - ONE HAND: Touch handle + drag = Move")
         print("  - ONE HAND: Pinch + handle = Rotate")
         print("  - TWO HANDS: Grab 2 handles = Scale (expand/contract)")
-        print("  - Press 'R' to reset | 'Q' to quit")
+        print("  - Press 'P' to pause/resume | 'R' to reset | 'Q' to quit")
         print("=" * 50)
         
         self._init_camera()
@@ -131,6 +132,7 @@ class Application:
     def reset(self):
         """Reset simulation to initial state."""
         self._solver.reset()
+        self.is_paused = False
         self.rotation_x = self.settings.initial_rotation_x
         self.rotation_y = self.settings.initial_rotation_y
         self.cube_x = self.settings.initial_cube_x
@@ -140,6 +142,11 @@ class Application:
         self.hand2_handle = -1
         self.initial_hand_distance = 0
         print("Reset!")
+
+    def toggle_pause(self):
+        """Pause or resume the physics simulation."""
+        self.is_paused = not self.is_paused
+        print("Paused." if self.is_paused else "Resumed.")
     
     def _process_hands(self, hand_data_list, handles, frame_size):
         """Process hand input and update cube state."""
@@ -262,6 +269,9 @@ class Application:
     
     def _update_physics(self):
         """Update physics simulation."""
+        if self.is_paused:
+            return
+
         # Gravity follows cube rotation
         gx = np.sin(self.rotation_y) * self.settings.gravity_strength
         gy = -np.cos(self.rotation_x) * np.cos(self.rotation_y) * self.settings.gravity_strength
@@ -309,6 +319,7 @@ class Application:
             frame, "", num_hands,
             is_scaling=(self.hand1_handle >= 0 and self.hand2_handle >= 0),
             is_rotating=self.is_rotating,
+            is_paused=self.is_paused,
             cube_scale=self.cube_scale
         )
         self._ui_overlay.draw_sph_config(
@@ -361,6 +372,8 @@ class Application:
             key = cv2.waitKey(1) & 0xFF
             if key == ord('q'):
                 break
+            elif key in (ord('p'), ord('P')):
+                self.toggle_pause()
             elif key == ord('r'):
                 self.reset()
         
