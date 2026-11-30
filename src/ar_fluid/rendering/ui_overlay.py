@@ -50,7 +50,8 @@ class UIOverlay:
         is_scaling: bool = False,
         is_rotating: bool = False,
         cube_scale: int = 0,
-        position: Tuple[int, int] = (10, 60)
+        position: Tuple[int, int] = (10, 60),
+        is_paused: bool = False
     ) -> np.ndarray:
         """
         Draw current interaction status.
@@ -61,10 +62,14 @@ class UIOverlay:
             num_hands: Number of detected hands
             is_scaling: Whether two-hand scaling is active
             is_rotating: Whether single-hand rotation is active
+            is_paused: Whether the fluid simulation is paused
             cube_scale: Current cube scale value
             position: Position to draw at
         """
-        if is_scaling:
+        if is_paused:
+            text = "PAUSED | Press P to resume"
+            color = (0, 165, 255)  # Orange
+        elif is_scaling:
             text = f"SCALING (size: {int(cube_scale)})"
             color = (255, 0, 255)  # Magenta
         elif is_rotating:
@@ -137,7 +142,7 @@ class UIOverlay:
     def draw_footer(
         self,
         frame: np.ndarray,
-        text: str = "1 Hand: Move/Rotate | 2 Hands: Scale | R: Reset | Q: Quit"
+        text: str = "1 Hand: Move/Rotate | 2 Hands: Scale | P: Pause | R: Reset | Q: Quit"
     ) -> np.ndarray:
         """Draw footer help text at bottom of frame."""
         h = frame.shape[0]
